@@ -273,7 +273,7 @@ struct SettingsView: View {
             }
             if let status = model.pro.status {
                 ProgressView(value: Double(min(status.used, status.limit)), total: Double(max(status.limit, 1)))
-                    .tint(status.remaining == 0 && status.enforced ? .orange : Theme.spectrum[1])
+                    .tint(status.remaining == 0 && status.enforced ? .orange : Theme.calm)
                     .accessibilityLabel(status.usageLine)
             }
         } header: {

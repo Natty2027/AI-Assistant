@@ -6,16 +6,38 @@ import SwiftUI
 enum Theme {
     static let cornerRadius: CGFloat = 24
 
-    /// Electric cyan → indigo → violet: the signature gradient for glows and highlights.
+    /// Sunrise: coral → peach → golden, the signature gradient for glows and highlights. Bright, so
+    /// it decorates; words and white symbols use the deeper colors below.
     static let spectrum: [Color] = [
-        Color(red: 0.31, green: 0.82, blue: 0.97),
-        Color(red: 0.38, green: 0.44, blue: 0.98),
-        Color(red: 0.66, green: 0.36, blue: 0.96),
-        Color(red: 0.31, green: 0.82, blue: 0.97),
+        Color(red: 1.00, green: 0.435, blue: 0.38),  // #FF6F61 coral
+        Color(red: 1.00, green: 0.62, blue: 0.427),  // #FF9E6D peach
+        Color(red: 1.00, green: 0.784, blue: 0.341), // #FFC857 golden
+        Color(red: 1.00, green: 0.435, blue: 0.38),
     ]
 
     static var spectrumGradient: LinearGradient {
         LinearGradient(colors: Array(spectrum.dropLast()), startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    /// Deep coral → ember: fills that carry a white symbol, dark enough for it to read (4.3:1 to 3.5:1).
+    static var emberGradient: LinearGradient {
+        LinearGradient(colors: [Color(red: 0.85, green: 0.282, blue: 0.231), Color(red: 0.898, green: 0.376, blue: 0.235)],
+                       startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    /// Calm teal, the second color: scheduled things and quiet progress. Deeper in light mode so it
+    /// reads as text.
+    static let calm = Color(.calmTeal)
+
+    /// A warm amber that reads as text in both appearances.
+    static let amber = Color(.amberInk)
+
+    /// Coral for small words on a coral-tinted chip, a step deeper than the accent in light mode.
+    static let coralInk = Color(.coralInk)
+
+    /// Sunrise for large headings: deep enough on the cream background, bright on the dark one.
+    static var headingGradient: LinearGradient {
+        LinearGradient(colors: [.accentColor, amber], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     static func heading(_ style: Font.TextStyle = .largeTitle) -> Font {
@@ -25,7 +47,8 @@ enum Theme {
 
 /* ---------------- background ---------------- */
 
-/// A slowly drifting aurora behind every screen: deep space in dark mode, soft pearl in light.
+/// A slowly drifting aurora behind every screen: warm cream with soft blush and gold in light
+/// mode, cozy plum-brown with a coral and amber glow in dark.
 struct AuroraBackground: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -54,15 +77,15 @@ struct AuroraBackground: View {
     private var colors: [Color] {
         if colorScheme == .dark {
             return [
-                Color(red: 0.03, green: 0.04, blue: 0.10), Color(red: 0.07, green: 0.08, blue: 0.22), Color(red: 0.04, green: 0.05, blue: 0.14),
-                Color(red: 0.05, green: 0.16, blue: 0.26), Color(red: 0.20, green: 0.10, blue: 0.38), Color(red: 0.04, green: 0.20, blue: 0.30),
-                Color(red: 0.03, green: 0.05, blue: 0.12), Color(red: 0.10, green: 0.06, blue: 0.22), Color(red: 0.02, green: 0.03, blue: 0.08),
+                Color(red: 0.10, green: 0.07, blue: 0.07), Color(red: 0.16, green: 0.09, blue: 0.10), Color(red: 0.12, green: 0.08, blue: 0.09),
+                Color(red: 0.17, green: 0.11, blue: 0.08), Color(red: 0.23, green: 0.11, blue: 0.11), Color(red: 0.08, green: 0.15, blue: 0.15),
+                Color(red: 0.11, green: 0.07, blue: 0.08), Color(red: 0.16, green: 0.11, blue: 0.08), Color(red: 0.08, green: 0.05, blue: 0.06),
             ]
         }
         return [
-            Color(red: 0.95, green: 0.96, blue: 1.00), Color(red: 0.90, green: 0.94, blue: 1.00), Color(red: 0.97, green: 0.95, blue: 1.00),
-            Color(red: 0.88, green: 0.96, blue: 0.99), Color(red: 0.93, green: 0.90, blue: 1.00), Color(red: 0.89, green: 0.97, blue: 0.98),
-            Color(red: 0.97, green: 0.97, blue: 1.00), Color(red: 0.94, green: 0.92, blue: 1.00), Color(red: 0.96, green: 0.98, blue: 1.00),
+            Color(red: 1.00, green: 0.97, blue: 0.95), Color(red: 1.00, green: 0.94, blue: 0.91), Color(red: 1.00, green: 0.96, blue: 0.92),
+            Color(red: 1.00, green: 0.94, blue: 0.89), Color(red: 1.00, green: 0.91, blue: 0.88), Color(red: 0.94, green: 0.97, blue: 0.95),
+            Color(red: 1.00, green: 0.98, blue: 0.96), Color(red: 1.00, green: 0.95, blue: 0.86), Color(red: 1.00, green: 0.97, blue: 0.94),
         ]
     }
 }
@@ -93,11 +116,11 @@ private struct GlowCard: ViewModifier {
             .background(.regularMaterial, in: shape)
             .overlay {
                 shape.strokeBorder(
-                    LinearGradient(colors: [.white.opacity(colorScheme == .dark ? 0.28 : 0.7), Theme.spectrum[1].opacity(0.25), .clear],
+                    LinearGradient(colors: [.white.opacity(colorScheme == .dark ? 0.28 : 0.7), Theme.spectrum[0].opacity(0.22), .clear],
                                    startPoint: .topLeading, endPoint: .bottomTrailing),
                     lineWidth: 1)
             }
-            .shadow(color: Theme.spectrum[1].opacity(colorScheme == .dark ? 0.25 : 0.10), radius: 24, y: 10)
+            .shadow(color: Theme.spectrum[0].opacity(colorScheme == .dark ? 0.16 : 0.10), radius: 24, y: 10)
     }
 }
 
@@ -193,7 +216,7 @@ struct StatusPill: View {
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 4)
-        .background(color.opacity(0.14), in: .capsule)
+        .background(color.opacity(0.10), in: .capsule)
         .foregroundStyle(color)
         .accessibilityElement(children: .combine)
     }
@@ -214,11 +237,11 @@ struct StatusPill: View {
 
     private var color: Color {
         switch status {
-        case "pending": Theme.spectrum[0]
+        case "pending": Theme.coralInk
         case "executed": .green
         case "blocked", "failed": .red
-        case "approved", "executing": Theme.spectrum[2]
-        case "scheduled": Theme.spectrum[1]
+        case "approved", "executing": Theme.amber
+        case "scheduled": Theme.calm
         default: .secondary
         }
     }
@@ -234,8 +257,8 @@ struct IconTile: View {
             .font(.system(size: size * 0.45, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(Theme.spectrumGradient, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
-            .shadow(color: Theme.spectrum[1].opacity(0.4), radius: 6, y: 2)
+            .background(Theme.emberGradient, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .shadow(color: Theme.spectrum[0].opacity(0.4), radius: 6, y: 2)
             .accessibilityHidden(true)
     }
 }
@@ -246,7 +269,7 @@ struct IconTile: View {
             SectionLabel("Posts to share")
             Text("A frosted card").glowCard()
             ThinkingBeam()
-            HStack { StatusPill(status: "pending"); StatusPill(status: "executed") }
+            HStack { StatusPill(status: "pending"); StatusPill(status: "executing"); StatusPill(status: "scheduled") }
             IconTile(systemImage: "globe")
         }
         .padding()

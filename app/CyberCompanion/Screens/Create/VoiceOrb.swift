@@ -32,7 +32,7 @@ struct VoiceOrb: View {
                 }
             }
             .frame(width: size, height: size)
-            .glassEffect(.regular.tint(Theme.spectrum[1].opacity(tintOpacity)).interactive(), in: .circle)
+            .glassEffect(.regular.tint(tint.opacity(tintOpacity)).interactive(), in: .circle)
             .background { glow }
             .background { if isListening { ripples } }
         }
@@ -55,7 +55,10 @@ struct VoiceOrb: View {
         return "Your voice is recognized on this device"
     }
 
-    /// Light mode needs a deeper tint so the white symbol stays legible on the pale background.
+    /// Deep coral rather than the bright sunrise, so the white symbol stays legible on the glass.
+    private let tint = Color(red: 0.85, green: 0.282, blue: 0.231)
+
+    /// Light mode needs more of the tint so the white symbol stays legible on the pale background.
     private var tintOpacity: Double {
         switch (colorScheme, isListening) {
         case (.dark, false): 0.35
@@ -65,7 +68,7 @@ struct VoiceOrb: View {
         }
     }
 
-    /// A blurred spectrum behind the glass that brightens and grows with the voice.
+    /// A blurred sunrise behind the glass that brightens and grows with the voice.
     private var glow: some View {
         Circle()
             .fill(AngularGradient(colors: Theme.spectrum, center: .center))

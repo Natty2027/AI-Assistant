@@ -15,7 +15,7 @@ struct SignInView: View {
             VStack(spacing: 10) {
                 Text("Hera")
                     .font(Theme.heading())
-                    .foregroundStyle(Theme.spectrumGradient)
+                    .foregroundStyle(Theme.headingGradient)
                 Text("Speak an idea. Get posters and posts for it.\nNothing is published until you approve it.")
                     .font(.callout)
                     .foregroundStyle(.secondary)

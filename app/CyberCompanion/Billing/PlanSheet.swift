@@ -14,7 +14,7 @@ struct PlanSheet: View {
                     IconTile(systemImage: "sparkles", size: 56)
                     Text("Hera Pro")
                         .font(Theme.heading())
-                        .foregroundStyle(Theme.spectrumGradient)
+                        .foregroundStyle(Theme.headingGradient)
                     if let status = model.pro.status {
                         Text("Free plan: \(status.usageLine).")
                             .font(.callout)

@@ -194,7 +194,7 @@ struct AssistantView: View {
         VStack(spacing: 8) {
             Text("What should we create?")
                 .font(Theme.heading())
-                .foregroundStyle(Theme.spectrumGradient)
+                .foregroundStyle(Theme.headingGradient)
                 .multilineTextAlignment(.center)
             Text("Posters, posts, emails and your schedule. Talk or type; nothing goes out until you approve it.")
                 .font(.callout)

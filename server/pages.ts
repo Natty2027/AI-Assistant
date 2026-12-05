@@ -20,13 +20,13 @@ function layout(title: string, body: string): string {
 <title>${escape(title)} · Hera</title>
 <style>
   :root { color-scheme: light dark; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 48px 24px; line-height: 1.6; color: #1e293b; background: #f8fafc; }
-  @media (prefers-color-scheme: dark) { body { color: #e2e8f0; background: #0b1026; } a { color: #7dd3fc; } .muted { color: #94a3b8; } }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 48px 24px; line-height: 1.6; color: #2a1f1d; background: #fff8f1; }
   h1 { font-size: 2rem; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
   h2 { font-size: 1.2rem; margin-top: 2rem; }
-  a { color: #4f46e5; }
-  .muted { color: #64748b; font-size: 0.9rem; }
-  nav { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(100,116,139,0.3); }
+  a { color: #c94435; }
+  .muted { color: #6b5b57; font-size: 0.9rem; }
+  nav { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(107,91,87,0.3); }
+  @media (prefers-color-scheme: dark) { body { color: #f5ece8; background: #1e1416; } a { color: #ff8a75; } .muted { color: #b8a7a2; } }
   nav a { margin-right: 1rem; }
 </style>
 </head>

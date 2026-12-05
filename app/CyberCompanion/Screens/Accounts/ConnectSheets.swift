@@ -70,7 +70,7 @@ private struct ConnectSheet<Fields: View>: View {
                             Text("\(index + 1)")
                                 .font(.footnote.weight(.bold))
                                 .frame(width: 22, height: 22)
-                                .background(Theme.spectrumGradient, in: .circle)
+                                .background(Theme.emberGradient, in: .circle)
                                 .foregroundStyle(.white)
                         }
                     }

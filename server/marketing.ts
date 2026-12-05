@@ -49,19 +49,21 @@ export function homePage(links: StoreLinks, supportEmail: string): string {
 <meta property="og:description" content="Posters, posts, emails and eBay listings for your small business. You approve everything." />
 ${banner}
 <style>
-  :root { color-scheme: light dark; --ink: #0f172a; --muted: #64748b; --bg: #f8fafc; --card: #ffffff; --accent: #5b4bdb; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #e2e8f0; --muted: #94a3b8; --bg: #0b1026; --card: #141a38; --accent: #8b7dff; } }
+  :root { color-scheme: light dark; --ink: #2a1f1d; --muted: #6b5b57; --bg: #fff8f1; --card: #ffffff; --cta: #c94435;
+          --sunrise: linear-gradient(90deg, #c94435, #e0533f 50%, #c2410c); }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f5ece8; --muted: #b8a7a2; --bg: #1e1416; --card: #2c2224;
+          --sunrise: linear-gradient(90deg, #ff6f61, #ff9e6d 50%, #ffc857); } }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
   main { max-width: 980px; margin: 0 auto; padding: 56px 24px 32px; }
   .hero { text-align: center; padding: 24px 0 40px; }
   h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08; margin: 0 0 16px; letter-spacing: -0.02em;
-       background: linear-gradient(90deg, #38bdf8, #5b4bdb 55%, #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+       background: var(--sunrise); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
-  .cta { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .cta { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--cta); color: #fff; font-weight: 600; text-decoration: none; }
   .cta.soon { background: transparent; color: var(--muted); border: 1px solid var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0 48px; }
-  .card { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06); }
+  .card { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: 0 8px 30px rgba(201, 68, 53, 0.08); }
   .card .icon { font-size: 1.8rem; }
   .card h3 { margin: 8px 0 6px; font-size: 1.1rem; }
   .card p { margin: 0; color: var(--muted); }

@@ -9,14 +9,14 @@ import UniformTypeIdentifiers
 /// poster, so everything Hera makes looks like it came from the same place. Kept on this device.
 struct BrandKit: Codable, Equatable, Sendable {
     var businessName: String = ""
-    /// Hex, e.g. "#5B4BDB". The main color: backgrounds and headlines.
-    var primaryHex: String = "#5B4BDB"
+    /// Hex, e.g. "#C94435". The main color: backgrounds and headlines.
+    var primaryHex: String = "#C94435"
     /// Hex. The accent: buttons, highlights.
     var accentHex: String = "#F2A541"
     /// PNG, at most 512 pixels on its long side. Stored as its own file, not in this record.
     var logo: Data?
 
-    var primary: Color { Color(hex: primaryHex) ?? .indigo }
+    var primary: Color { Color(hex: primaryHex) ?? .red }
     var accent: Color { Color(hex: accentHex) ?? .orange }
 
     private enum CodingKeys: String, CodingKey { case businessName, primaryHex, accentHex }

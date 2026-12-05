@@ -25,7 +25,7 @@ struct ReviewView: View {
                         group("Waiting for you", pending)
                     }
                     if !comingUp.isEmpty {
-                        group("Coming up", comingUp, color: Theme.spectrum[1])
+                        group("Coming up", comingUp, color: Theme.calm)
                     }
                     if !history.isEmpty {
                         group("Earlier", history, color: .secondary)
@@ -177,7 +177,7 @@ struct ProposalDetailView: View {
                     if let at = proposal.postAt {
                         Label("Goes out \(HeraTime.spoken(at))", systemImage: "calendar.badge.clock")
                             .font(.callout.weight(.semibold))
-                            .foregroundStyle(Theme.spectrum[1])
+                            .foregroundStyle(Theme.calm)
                     }
                     if let link = proposal.postLink, let url = URL(string: link) {
                         Link(destination: url) { Label(link, systemImage: "link") }
@@ -192,7 +192,7 @@ struct ProposalDetailView: View {
     /// An approved post waiting for its time: when, and a way to stop it.
     private var scheduledCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionLabel("Scheduled", color: Theme.spectrum[1])
+            SectionLabel("Scheduled", color: Theme.calm)
             VStack(alignment: .leading, spacing: 12) {
                 if let at = proposal.postAt {
                     Label("Goes out \(HeraTime.spoken(at)), exactly as above.", systemImage: "calendar.badge.clock")
