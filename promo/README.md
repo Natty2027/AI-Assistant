@@ -23,6 +23,15 @@ Corner, a pottery studio, planning an open house.
 
 Which caption goes with which graphic is listed next to each caption in `COPY.md`.
 
+### TikTok handle
+
+"Follow on TikTok @nathanjohnson014", with a music-note symbol, appears on the 3 Instagram posts,
+the 2 stories, the 2 landscape images, the web banner and both videos' end cards. It is
+**deliberately left off the App Store screenshots and the App Store text in `COPY.md`**: Apple's
+App Review Guidelines don't allow screenshots or metadata to promote other platforms or
+apps. To change the handle, edit `tiktokHandle` in `make-promo.swift` and `tiktokLine` in
+`make-video.swift`, then run both scripts again.
+
 The videos are silent. Add music, or record the voiceover from the scripts in `COPY.md`, in
 iMovie, CapCut or Instagram's editor.
 

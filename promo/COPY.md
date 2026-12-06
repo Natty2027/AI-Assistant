@@ -111,42 +111,59 @@ Each caption names the graphic to post with it (all in `promo/social/` unless no
 **1. Launch post** · `instagram-post-1-hero.png`
 > Meet Hera ✨ Your marketing assistant, by voice. Tell her what you're promoting, and she writes the posts, designs the poster and drafts the email. Nothing goes out until you approve it.
 > Hera is in beta on iPhone, iPad and Mac. Link in bio to join.
+> 🎵 More on TikTok: @nathanjohnson014
 > #smallbusiness #marketingtips #socialmediamarketing #smallbusinessowner #shopsmall #entrepreneur #ai
 
 **2. The promise** · `instagram-post-2-approve.png`
 > AI that posts for you without asking? No thanks. Hera shows you exactly what will be posted, sent or listed. You tap Approve, or you don't. That's the whole rule.
+> 🎵 More on TikTok: @nathanjohnson014
 > #smallbusiness #marketing #contentcreation #socialmedia #creativebusiness
 
 **3. Launch Kit** · `instagram-post-3-launch-kit.png`
 > Got an event coming up? Ask Hera once: "Open house this Saturday, 10 to 2, free." You get a poster in every size, posts for each platform, an email with a calendar invite, and reminders. 🏺
+> 🎵 More on TikTok: @nathanjohnson014
 > #eventmarketing #openhouse #smallbusiness #localbusiness #marketingideas
 
 **4. Posters** · `story-2-posters.png` (or as a carousel with `instagram-post-3-launch-kit.png`)
 > One poster, every size: square post, Story, banner and printable flyer. Four styles, in your brand's colors. Swipe to see the same open house as Bold and as Elegant.
+> 🎵 More on TikTok: @nathanjohnson014
 > #graphicdesign #flyerdesign #postertemplate #smallbusinessmarketing #branding
 
 **5. Just talk** · `story-1-just-talk.png` (or the vertical video `promo/video/hera-promo-vertical.mp4`)
 > No templates, no blank page. Just talk. "Make a poster and posts for Saturday's open house." Hera answers out loud and gets to work. Join the beta, link in bio.
+> 🎵 More on TikTok: @nathanjohnson014
 > #voiceassistant #productivity #smallbusinesstips #marketingtools #solopreneur
+
+### TikTok (2)
+
+Post with `promo/video/hera-promo-vertical.mp4` (add a trending sound or the voiceover script below).
+
+**1. Meet Hera**
+> I built an app that turns one sentence into a whole marketing launch 👀 Poster, posts, email, calendar. And it never posts without your OK. Hera is in beta, link in bio. Follow @nathanjohnson014 for the build.
+> #buildinpublic #smallbusiness #appdev #marketingtips #ai
+
+**2. Approve first**
+> POV: your AI assistant asks before it posts anything. Hera writes and designs; you approve. Join the beta, link in bio. More from @nathanjohnson014.
+> #smallbusinessowner #techtok #indiedev #socialmediatips
 
 ### X (5, each under 280 characters)
 
-Counts are with the placeholder; X counts any link as 23 characters, so they stay under 280 with a real URL.
+Counts treat [TestFlight link] as a real link, which X counts as 23 characters.
 
-1. · `landscape-1-say-it.png` · 216 characters
-   > Say it. Hera makes it. You approve it. Hera is a marketing assistant for small businesses: posts, posters in every size, emails and plans, by voice or by typing. Now in beta on iPhone, iPad and Mac. [TestFlight link]
+1. · `landscape-1-say-it.png` · 248 characters
+   > Say it. Hera makes it. You approve it. Hera is a marketing assistant for small businesses: posts, posters in every size, emails and plans, by voice or by typing. Now in beta on iPhone, iPad and Mac. [TestFlight link] TikTok: @nathanjohnson014
 
-2. · `landscape-2-one-sentence.png` · 204 characters
-   > One sentence in: "Open house this Saturday, 10 to 2, free." Out: a poster in every size, posts for each platform, an email with a calendar invite, and reminders. All waiting for your OK. [TestFlight link]
+2. · `landscape-2-one-sentence.png` · 236 characters
+   > One sentence in: "Open house this Saturday, 10 to 2, free." Out: a poster in every size, posts for each platform, an email with a calendar invite, and reminders. All waiting for your OK. [TestFlight link] TikTok: @nathanjohnson014
 
 3. · `instagram-post-2-approve.png` · 114 characters
    > The one rule Hera is built on: nothing is posted, sent or listed until you've seen the exact content and said yes.
 
-4. · `story-1-just-talk.png` or the landscape video · 139 characters
-   > "Hey Siri, talk to Hera." Then just talk: Hera answers out loud, keeps the conversation going and drafts what you asked for while you talk.
+4. · `story-1-just-talk.png` or the landscape video · 165 characters
+   > "Hey Siri, talk to Hera." Then just talk: Hera answers out loud, keeps the conversation going and drafts what you asked for while you talk. TikTok: @nathanjohnson014
 
-5. · `promo/web/hero-1920x1080.png` · 174 characters
-   > Building Hera in public. A warm new look this week, and Talk answers faster. If you promote your own business, class or event, I'd love you to try the beta: [TestFlight link]
+5. · `promo/web/hero-1920x1080.png` · 206 characters
+   > Building Hera in public. A warm new look this week, and Talk answers faster. If you promote your own business, class or event, I'd love you to try the beta: [TestFlight link] TikTok: @nathanjohnson014
 
 ### LinkedIn (3)
 
@@ -158,6 +175,8 @@ Counts are with the placeholder; X counts any link as 23 characters, so they sta
 > The rule it's built on: nothing goes out until you approve the exact content. Hera proposes; you decide.
 >
 > It runs on iPhone, iPad and Mac, and it's in beta now. If that sounds useful, I'd love your feedback: [TestFlight link]
+>
+> I'm sharing the build on TikTok too: @nathanjohnson014
 
 **2. Why approval first** · `landscape-2-one-sentence.png`
 > Most AI tools ask you to trust them. Hera asks you to approve.
@@ -176,10 +195,10 @@ Counts are with the placeholder; X counts any link as 23 characters, so they sta
 ### Facebook (2)
 
 **1. Friends and community** · `instagram-post-1-hero.png`
-> Some news: I've been building an app called Hera! 🎉 It's a marketing assistant for anyone promoting their own business, class or event. You just tell it what you need, and it writes the posts, makes the poster and drafts the email. It never posts anything without your OK. It's in beta now. If you run a small business, a class or events, I'd love for you to try it and tell me what you think: [TestFlight link]
+> Some news: I've been building an app called Hera! 🎉 It's a marketing assistant for anyone promoting their own business, class or event. You just tell it what you need, and it writes the posts, makes the poster and drafts the email. It never posts anything without your OK. It's in beta now. If you run a small business, a class or events, I'd love for you to try it and tell me what you think: [TestFlight link] And follow along on TikTok: @nathanjohnson014
 
 **2. Event organizers** · `landscape-2-one-sentence.png`
-> Running an event? Tell Hera the basics once, for example "Open house this Saturday, 10 to 2, free, all ages," and you get a poster sized for Instagram, Stories and print, posts for each platform, an invite email and reminders. Review it, change anything, approve what you like. Join the beta: [TestFlight link]
+> Running an event? Tell Hera the basics once, for example "Open house this Saturday, 10 to 2, free, all ages," and you get a poster sized for Instagram, Stories and print, posts for each platform, an invite email and reminders. Review it, change anything, approve what you like. Join the beta: [TestFlight link] · TikTok: @nathanjohnson014
 
 ---
 
@@ -199,7 +218,7 @@ silent cut of the same flow, made from a real recording: add music or the voiceo
 | 14–19 | Scroll to the poster. Switch Post → Story → Flyer | "A poster in every size, in your colors." |
 | 19–23 | The email card with the calendar invite, then the posts | "The email, the invite and the posts, written for you." |
 | 23–27 | Review, then the post detail with Approve | "And nothing goes out until you approve it." |
-| 27–30 | End card: "Say it. Hera makes it. You approve it." Join the beta | "Hera. Join the beta." |
+| 27–30 | End card: "Say it. Hera makes it. You approve it." Join the beta, "Follow on TikTok @nathanjohnson014" | "Hera. Join the beta." |
 
 ### 60 seconds
 
@@ -214,7 +233,7 @@ silent cut of the same flow, made from a real recording: add music or the voiceo
 | 36–42 | Schedule changes: Approve on the calendar event | "She plans around your calendar and only changes it when you say so." |
 | 42–48 | Snap it: point the camera at a business card, then Save contact | "Snap a business card, a flyer or a product, and Hera knows what to do." |
 | 48–54 | Review: post detail, tap Approve and schedule. Lock Screen countdown | "Nothing is posted, sent or listed until you approve the exact words." |
-| 54–60 | End card on the dark background: tagline, "On iPhone, iPad and Mac", Join the beta | "Hera. Say it, she makes it, you approve it. Join the beta today." |
+| 54–60 | End card on the dark background: tagline, "On iPhone, iPad and Mac", Join the beta, "Follow on TikTok @nathanjohnson014" | "Hera. Say it, she makes it, you approve it. Join the beta today." |
 
 Filming notes: set the time to 9:41 and use a sample business (the kit uses "Clay Corner", a pottery studio).
 Turn on Do Not Disturb. Hera's spoken replies can be recorded with the phone's screen recording
@@ -231,6 +250,8 @@ with the microphone on.
 > Hera is built on one rule: nothing goes out until you approve it. Every post, listing and email shows exactly what will be published or sent, and calendar changes are made on your own device, only when you say yes. Speech is recognized on the device, and Hera's voice is generated on the device too.
 >
 > Hera is in beta on TestFlight now. Join at [TestFlight link].
+>
+> Contact: [support email] · TikTok: [@nathanjohnson014](https://www.tiktok.com/@nathanjohnson014)
 
 ### About Hera (boilerplate)
 
@@ -264,6 +285,7 @@ It's a beta, so some things are still rough. Hit reply and tell me what confused
 
 Thank you!
 [Your name]
+TikTok: @nathanjohnson014 (https://www.tiktok.com/@nathanjohnson014)
 ```
 
 ---
@@ -295,6 +317,10 @@ White on coral is for big, bold text only. Never put small text on gold or peach
 - Body: SF Pro Rounded or SF Pro, Medium/Regular.
 - Small labels: spaced capitals, Heavy (like "LAUNCH KIT").
 - Off Apple devices, fall back to a rounded sans (Nunito or Quicksand), not a serif.
+
+### Follow
+
+TikTok: **@nathanjohnson014**, https://www.tiktok.com/@nathanjohnson014. Write it as "Follow on TikTok @nathanjohnson014" with a small music-note symbol, in Ink on light backgrounds or Cream on dark. It's on the social graphics, the web banner and the video end cards. Keep it out of the App Store screenshots and App Store text: Apple's guidelines don't allow promoting other platforms there.
 
 ### Logo and icon
 

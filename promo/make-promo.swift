@@ -209,6 +209,33 @@ func eyebrow(_ s: String, x: CGFloat, y: CGFloat, width: CGFloat, size: CGFloat,
          x: x, y: y, width: width, maxHeight: size * 1.6, label: "eyebrow")
 }
 
+
+// MARK: - TikTok line
+
+let tiktokHandle = "@nathanjohnson014"
+
+/// "♪ Follow on TikTok @nathanjohnson014": a music-note symbol and the handle, on one line.
+/// `x` is the left edge, or the center when `centered`. Returns the line's rect.
+@discardableResult
+func tiktokLine(x: CGFloat, y: CGFloat, size: CGFloat, color: NSColor, centered: Bool = false, compact: Bool = false) -> CGRect {
+    let label = (compact ? "TikTok " : "Follow on TikTok ") + tiktokHandle
+    let a = NSMutableAttributedString(string: label, attributes: [.font: rounded(size, .semibold), .foregroundColor: color])
+    a.addAttribute(.font, value: rounded(size, .heavy), range: NSRange(location: label.count - tiktokHandle.count, length: tiktokHandle.count))
+    let m = a.size()
+    let glyph = size * 1.05, gap = size * 0.4
+    let total = glyph + gap + m.width
+    let left = centered ? x - total / 2 : x
+    if let sym = NSImage(systemSymbolName: "music.note", accessibilityDescription: nil)?
+        .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: size * 0.95, weight: .bold).applying(.init(paletteColors: [color]))) {
+        let s = sym.size
+        let scale = glyph / max(s.width, s.height)
+        let gr = CGRect(x: left + (glyph - s.width * scale) / 2, y: y + (m.height - s.height * scale) / 2, width: s.width * scale, height: s.height * scale)
+        sym.draw(in: gr, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+    }
+    a.draw(with: CGRect(x: left + glyph + gap, y: y, width: m.width + 4, height: m.height + 4), options: [.usesLineFragmentOrigin, .usesFontLeading])
+    return CGRect(x: left, y: y, width: total, height: m.height)
+}
+
 // MARK: - App icon
 
 let icon = image(iconURL.path)
@@ -466,7 +493,8 @@ func instaHero() {
     y += text("Posts, posters, emails and plans for your business. Nothing goes out until you approve it.",
               TextStyle(size: 34, minSize: 28, weight: .medium, color: Brand.ink.withAlphaComponent(0.86), lineHeight: 1.12),
               x: m, y: y, width: tw - 20, maxHeight: 230, label: "ig1 sub")
-    pill("Join the beta", left: m, y: c.h - m - 84, size: 34, fill: Brand.ink, color: Brand.cream)
+    let cta1 = pill("Join the beta", left: m, y: c.h - m - 84, size: 34, fill: Brand.ink, color: Brand.cream)
+    tiktokLine(x: m, y: cta1.minY - 62, size: 27, color: Brand.ink)
     phone(shotCreate, x: 640, y: 150, width: 390)
     c.save("social/instagram-post-1-hero.png")
 }
@@ -483,6 +511,7 @@ func instaApprove() {
     text("Hera writes and designs. You see exactly what will be posted, then you decide.",
          TextStyle(size: 33, minSize: 26, weight: .medium, color: NSColor(hex: 0xF1E4DE), lineHeight: 1.14),
          x: m, y: y, width: 500, maxHeight: 220, label: "ig2 sub")
+    tiktokLine(x: m, y: c.h - m - 40, size: 27, color: Brand.cream)
     phone(shotReviewPost, x: 650, y: 130, width: 380)
     c.save("social/instagram-post-2-approve.png")
 }
@@ -498,7 +527,8 @@ func instaLaunch() {
               x: m, y: y, width: c.w - m * 2, maxHeight: 170, label: "ig3") + 14
     y += text("A poster, posts, an email and your calendar, all ready together.",
               TextStyle(size: 31, minSize: 26, weight: .medium, color: Brand.inkSoft, align: .center),
-              x: m + 40, y: y, width: c.w - m * 2 - 80, maxHeight: 90, label: "ig3 sub")
+              x: m + 40, y: y, width: c.w - m * 2 - 80, maxHeight: 90, label: "ig3 sub") + 16
+    y += tiktokLine(x: c.w / 2, y: y, size: 25, color: Brand.ink, centered: true).height
     let pw: CGFloat = 360
     phone(shotPoster, x: c.w / 2 - pw - 24, y: y + 60, width: pw, rotate: 3)
     phone(shotResult1, x: c.w / 2 + 24, y: y + 100, width: pw, rotate: -3)
@@ -520,8 +550,9 @@ func story1() {
               TextStyle(size: 40, minSize: 32, weight: .medium, color: Brand.ink.withAlphaComponent(0.86), align: .center, lineHeight: 1.12),
               x: m + 20, y: y, width: c.w - m * 2 - 40, maxHeight: 110, label: "story1 sub")
     let cta = pill("Join the beta", cx: c.w / 2, y: y + 44, size: 44, fill: Brand.ink, color: Brand.cream)
+    let tk1 = tiktokLine(x: c.w / 2, y: cta.maxY + 30, size: 32, color: Brand.ink, centered: true)
     let pw: CGFloat = 600
-    phone(shotTyped, x: (c.w - pw) / 2, y: cta.maxY + 70, width: pw)
+    phone(shotTyped, x: (c.w - pw) / 2, y: tk1.maxY + 60, width: pw)
     c.save("social/story-1-just-talk.png")
 }
 
@@ -538,9 +569,10 @@ func story2() {
               TextStyle(size: 40, minSize: 32, weight: .medium, color: NSColor(hex: 0xF1E4DE), align: .center, lineHeight: 1.12),
               x: m + 20, y: y, width: c.w - m * 2 - 40, maxHeight: 110, label: "story2 sub")
     let cta = pill("Get early access", cx: c.w / 2, y: y + 44, size: 44, fill: Brand.gold, color: Brand.ink)
+    let tk2 = tiktokLine(x: c.w / 2, y: cta.maxY + 30, size: 32, color: Brand.cream, centered: true)
     let pw: CGFloat = 450
-    phone(shotPosterStory, x: c.w / 2 - pw + 10, y: cta.maxY + 80, width: pw, rotate: -3)
-    phone(shotPosterElegant, x: c.w / 2 - 10, y: cta.maxY + 130, width: pw, rotate: 3)
+    phone(shotPosterStory, x: c.w / 2 - pw + 10, y: tk2.maxY + 70, width: pw, rotate: -3)
+    phone(shotPosterElegant, x: c.w / 2 - 10, y: tk2.maxY + 120, width: pw, rotate: 3)
     c.save("social/story-2-posters.png")
 }
 
@@ -553,10 +585,12 @@ func landscape1() {
     var y: CGFloat = 186
     y += text("Say it. Hera makes it. You approve it.", TextStyle(size: 64, minSize: 46, weight: .heavy, color: Brand.ink, lineHeight: 1.0),
               x: m, y: y, width: 640, maxHeight: 230, label: "land1") + 22
-    text("Posts, posters, emails and plans for your small business, by voice or by typing. On iPhone, iPad and Mac.",
+    let subEnd = y + text("Posts, posters, emails and plans for your small business, by voice or by typing. On iPhone, iPad and Mac.",
          TextStyle(size: 27, minSize: 22, weight: .medium, color: Brand.inkSoft, lineHeight: 1.15),
          x: m, y: y, width: 600, maxHeight: 140, label: "land1 sub")
-    pill("Now in beta on TestFlight", left: m, y: c.h - 64 - 58, size: 24, fill: Brand.ink, color: Brand.cream)
+    let cta = pill("Now in beta on TestFlight", left: m, y: c.h - 64 - 58, size: 24, fill: Brand.ink, color: Brand.cream)
+    let tk = tiktokLine(x: m, y: cta.minY - 48, size: 22, color: Brand.ink)
+    precondition(tk.minY > subEnd + 16, "TikTok line would touch the subline")
     phone(shotPoster, x: 790, y: 50, width: 300, rotate: 0)
     c.save("social/landscape-1-say-it.png")
 }
@@ -571,7 +605,8 @@ func landscape2() {
               x: m, y: y, width: c.w - m * 2, maxHeight: 70, label: "land2") + 8
     y += text("Ask once. Approve what you like. Nothing is posted until you say so.",
               TextStyle(size: 26, minSize: 22, weight: .medium, color: Brand.ink.withAlphaComponent(0.86), align: .center),
-              x: m, y: y, width: c.w - m * 2, maxHeight: 40, label: "land2 sub")
+              x: m, y: y, width: c.w - m * 2, maxHeight: 40, label: "land2 sub") + 10
+    y += tiktokLine(x: c.w / 2, y: y, size: 21, color: Brand.ink, centered: true).height
     let pw: CGFloat = 250, gap: CGFloat = 60
     let total = pw * 3 + gap * 2
     let x0 = (c.w - total) / 2
@@ -597,6 +632,7 @@ func hero() {
     let p = pill("Join the beta", left: m, y: y, size: 36, fill: Brand.coralDeep, color: .white)
     text("On iPhone, iPad and Mac", TextStyle(size: 28, minSize: 24, weight: .semibold, color: Brand.inkSoft),
          x: p.maxX + 36, y: p.midY - 18, width: 400, maxHeight: 40, label: "hero platforms")
+    tiktokLine(x: m, y: p.maxY + 40, size: 28, color: Brand.ink)
     tablet(shotIPad, x: 1000, y: 170, width: 860)
     phone(shotResult1, x: 1010, y: 360, width: 330)
     c.save("web/hero-1920x1080.png")

@@ -141,13 +141,33 @@ func drawIcon(x: CGFloat, y: CGFloat, size: CGFloat) {
     NSGraphicsContext.restoreGraphicsState()
 }
 
-func pill(_ s: String, cx: CGFloat, y: CGFloat, size: CGFloat, fill: NSColor, color: NSColor) {
+@discardableResult
+func pill(_ s: String, cx: CGFloat, y: CGFloat, size: CGFloat, fill: NSColor, color: NSColor) -> CGRect {
     let a = attributed(s, size: size, weight: .bold, color: color, align: .center)
     let m = a.size()
     let padX = size * 1.1, padY = size * 0.55
     let r = CGRect(x: cx - (m.width + padX * 2) / 2, y: y, width: m.width + padX * 2, height: m.height + padY * 2)
     fill.setFill(); NSBezierPath(roundedRect: r, xRadius: r.height / 2, yRadius: r.height / 2).fill()
     a.draw(with: CGRect(x: r.minX + padX, y: r.minY + padY, width: m.width + 2, height: m.height + 2), options: [.usesLineFragmentOrigin])
+    return r
+}
+
+/// "♪ Follow on TikTok @nathanjohnson014", centered at cx.
+func tiktokLine(cx: CGFloat, y: CGFloat, size: CGFloat, color: NSColor) {
+    let handle = "@nathanjohnson014"
+    let label = "Follow on TikTok " + handle
+    let a = NSMutableAttributedString(string: label, attributes: [.font: rounded(size, .semibold), .foregroundColor: color])
+    a.addAttribute(.font, value: rounded(size, .heavy), range: NSRange(location: label.count - handle.count, length: handle.count))
+    let m = a.size()
+    let glyph = size * 1.05, gap = size * 0.4
+    let left = cx - (glyph + gap + m.width) / 2
+    if let sym = NSImage(systemSymbolName: "music.note", accessibilityDescription: nil)?
+        .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: size * 0.95, weight: .bold).applying(.init(paletteColors: [color]))) {
+        let s = sym.size, k = glyph / max(s.width, s.height)
+        sym.draw(in: CGRect(x: left + (glyph - s.width * k) / 2, y: y + (m.height - s.height * k) / 2, width: s.width * k, height: s.height * k),
+                 from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+    }
+    a.draw(with: CGRect(x: left + glyph + gap, y: y, width: m.width + 4, height: m.height + 4), options: [.usesLineFragmentOrigin])
 }
 
 // MARK: - Layout
@@ -223,14 +243,15 @@ func outroLayer(_ L: Layout) -> CGImage {
     render(Int(L.w), Int(L.h)) {
         paintDark(L.w, L.h)
         let iconSize: CGFloat = L.landscape ? 150 : 180
-        var y = L.h / 2 - (L.landscape ? 300 : 380)
+        var y = L.h / 2 - (L.landscape ? 410 : 380)
         drawIcon(x: (L.w - iconSize) / 2, y: y, size: iconSize)
         y += iconSize + 60
         y += text("Say it. Hera makes it.\nYou approve it.", size: L.landscape ? 96 : 92, weight: .heavy, color: cream,
                   x: 80, y: y, width: L.w - 160, maxHeight: 240) + 30
         y += text("Posts, posters, emails and plans for your business. On iPhone, iPad and Mac.", size: 40, weight: .medium,
-                  color: NSColor(hex: 0xF1E4DE), x: L.landscape ? 360 : 110, y: y, width: L.landscape ? L.w - 720 : L.w - 220, maxHeight: 120) + 60
-        pill("Join the beta", cx: L.w / 2, y: y, size: 46, fill: gold, color: ink)
+                  color: NSColor(hex: 0xF1E4DE), x: L.landscape ? 200 : 110, y: y, width: L.landscape ? L.w - 400 : L.w - 220, maxHeight: 120) + 60
+        let p = pill("Join the beta", cx: L.w / 2, y: y, size: 46, fill: gold, color: ink)
+        tiktokLine(cx: L.w / 2, y: p.maxY + 44, size: 38, color: cream)
     }
 }
 
