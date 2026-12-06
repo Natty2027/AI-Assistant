@@ -193,3 +193,22 @@ test("the home page says Hera uses AI, links the policy, and makes no claim abou
   assert.doesNotMatch(page, /calendar stay/i);
   assert.doesNotMatch(page, /testimonial|★|rated|trusted by|\d[\d,]* (users|customers|businesses)/i);
 });
+
+/* ---------------- reporting what Hera made (App Store guidelines 1.1, 1.2) ---------------- */
+
+test("a content report is checked and trimmed", async () => {
+  const { parseContentReport } = await import("../server/agent/safety.ts");
+  assert.deepEqual(parseContentReport({ kind: "post", text: "  a rude post  ", reason: "Offensive" }),
+    { kind: "post", text: "a rude post", reason: "Offensive" });
+  // An unknown kind is still accepted, as "other"; a missing reason is fine.
+  assert.deepEqual(parseContentReport({ kind: "website", text: "x" }), { kind: "other", text: "x", reason: "" });
+  assert.equal((parseContentReport({ kind: "reply", text: "y".repeat(5000) }) as any).text.length, 2000);
+  assert.equal(typeof parseContentReport({ kind: "reply", text: "   " }), "string");
+  assert.equal(typeof parseContentReport({ kind: "reply", text: "z", reason: "r".repeat(501) }), "string");
+});
+
+test("the Terms, Support page and Privacy Policy explain reporting", () => {
+  assert.match(termsPage("help@example.com"), /Reporting what Hera makes/);
+  assert.match(supportPage("help@example.com"), /How do I report it\?/);
+  assert.match(privacyPage("help@example.com"), /<strong>Reports\.<\/strong>/);
+});

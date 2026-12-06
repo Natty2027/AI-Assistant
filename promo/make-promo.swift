@@ -638,10 +638,47 @@ func hero() {
     c.save("web/hero-1920x1080.png")
 }
 
+// MARK: - App Store screenshots for iPad (13", 2752 × 2064) and Mac (2880 × 1800)
+
+/// One landscape slide: headline and line above, the device render below at close to its own size.
+func wideStoreSlide(width: Int, height: Int, file: String, eyebrowText: String, headline: String, sub: String, draw: (Canvas, CGFloat) -> Void) {
+    let c = Canvas(width, height)
+    paint(.sunrise, c)
+    let m: CGFloat = 160, tw = c.w - m * 2
+    var y: CGFloat = 110
+    y += eyebrow(eyebrowText, x: m, y: y, width: tw, size: 40, color: Brand.ink, align: .center) + 22
+    y += text(headline, TextStyle(size: 112, minSize: 80, weight: .heavy, color: Brand.ink, align: .center, lineHeight: 1.0),
+              x: m, y: y, width: tw, maxHeight: 140, label: file) + 22
+    y += text(sub, TextStyle(size: 46, minSize: 36, weight: .medium, color: Brand.ink.withAlphaComponent(0.85), align: .center, lineHeight: 1.12),
+              x: m + 120, y: y, width: tw - 240, maxHeight: 120, label: file + " sub")
+    draw(c, y + 70)
+    c.save(file)
+}
+
+func storeIPadSlide() {
+    wideStoreSlide(width: 2752, height: 2064, file: "appstore/ipad-13/01-just-talk.png", eyebrowText: "Your marketing assistant",
+                   headline: "Just talk. Hera does the rest.",
+                   sub: "Posters, posts, emails and your schedule. Nothing goes out until you approve it.") { c, top in
+        // The render bleeds off the bottom edge, as on the iPhone slides.
+        let w: CGFloat = 2000
+        tablet(shotIPad, x: (c.w - w) / 2, y: top, width: w)
+    }
+}
+
+func storeMacSlide() {
+    wideStoreSlide(width: 2880, height: 1800, file: "appstore/mac/01-just-talk.png", eyebrowText: "Hera for Mac",
+                   headline: "Just talk. Hera does the rest.",
+                   sub: "Posters, posts, emails and your schedule. Nothing goes out until you approve it.") { c, top in
+        let w: CGFloat = 1500
+        macWindow(shotMac, x: (c.w - w) / 2, y: top, width: w)
+    }
+}
+
 // MARK: - Run
 
 for s in storeSlides { storeSlide(s) }
 storeDevicesSlide()
+storeIPadSlide(); storeMacSlide()
 instaHero(); instaApprove(); instaLaunch()
 story1(); story2()
 landscape1(); landscape2()

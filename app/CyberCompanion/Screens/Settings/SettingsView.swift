@@ -25,7 +25,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 account
-                if model.isConfigured { planSection }
+                if model.isConfigured && showsPlan { planSection }
                 if model.isConfigured { aiSection }
                 brandSection
                 if model.isConfigured { memorySection }
@@ -80,7 +80,8 @@ struct SettingsView: View {
             } header: {
                 SectionLabel("Account")
             } footer: {
-                Text("Deleting your account removes your posts, drafts, conversations, photos, connected accounts and sign-in from our servers. Anything already published stays where it was published. It doesn't cancel Hera Pro: cancel that under Plan first.")
+                Text("Deleting your account removes your posts, drafts, conversations, photos, connected accounts and sign-in from our servers. Anything already published stays where it was published."
+                     + (showsPlan ? " It doesn't cancel Hera Pro: cancel that under Plan first." : ""))
             }
         }
     }
@@ -231,7 +232,9 @@ struct SettingsView: View {
         } header: {
             SectionLabel("Email")
         } footer: {
-            Text("Emails Hera writes open in this app, filled in, for you to send. A calendar invite can't go along this way; Share invite on the email, or Send from Outlook once Outlook is connected in Accounts, includes it.")
+            Text(model.signInAvailability.isAvailable(.outlook)
+                 ? "Emails Hera writes open in this app, filled in, for you to send. A calendar invite can't go along this way; Share invite on the email, or Send from Outlook once Outlook is connected in Accounts, includes it."
+                 : "Emails Hera writes open in this app, filled in, for you to send. A calendar invite can't go along this way; Share invite on the email includes it.")
         }
     }
 
@@ -249,6 +252,12 @@ struct SettingsView: View {
     }
     #endif
 
+    /// The Plan section shows when Hera Pro is on sale, when this person has it, or when monthly
+    /// limits are on. Otherwise there's nothing to show or buy, so it isn't there.
+    private var showsPlan: Bool {
+        model.pro.isOffered || model.pro.status?.isPro == true || model.pro.status?.enforced == true
+    }
+
     /// Hera Pro: this month's requests, and upgrading or managing the subscription.
     private var planSection: some View {
         Section {
@@ -265,8 +274,8 @@ struct SettingsView: View {
                     Link("Manage or cancel", destination: HeraPro.manageURL)
                         .buttonStyle(.glass)
                         .controlSize(.small)
-                } else {
-                    Button("Upgrade") { model.pro.showPlans = true }
+                } else if model.pro.isOffered {
+                    Button("Upgrade") { model.pro.offerPlans() }
                         .buttonStyle(.glassProminent)
                         .controlSize(.small)
                 }

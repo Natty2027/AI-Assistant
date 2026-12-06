@@ -68,7 +68,7 @@ SNAP IT
 Point the camera at something:
 • A business card: save the contact and write a follow-up email.
 • A flyer: add the event to your calendar, or make a poster and posts for it.
-• A product: write a listing or a post about it.
+• A product: write a post about it.
 
 ON-DEVICE HELPERS
 Quick rewrites, hashtag ideas and reply suggestions run on your device with Apple's on-device model, so they're instant and private (on devices that support Apple Intelligence).
@@ -344,7 +344,7 @@ Don't:
 ## What not to claim (yet)
 
 - **Automatic posting to X, Facebook, Instagram and eBay**, and **sending from Outlook**: these
-  need the owner's developer apps, which aren't live yet (the app shows "Coming soon"). Say "writes
+  need the owner's developer apps, which aren't live yet (the app hides them until they are). Say "writes
   and schedules posts you approve" or "share in a tap". Bluesky publishing works today.
 - **Prices for Hera Pro**: not set. Don't mention a price, a free trial length or a request limit.
 - **Numbers**: no user counts, ratings, reviews, testimonials or press quotes exist yet. Don't

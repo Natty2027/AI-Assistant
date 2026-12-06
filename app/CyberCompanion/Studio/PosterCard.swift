@@ -45,9 +45,10 @@ struct PosterCard: View {
             if let problems = poster.problems, !problems.isEmpty {
                 CheckList(checks: problems)
             }
-            if madeWithHera {
+            // Offered only when Hera Pro can actually be bought (HeraPro.isOffered).
+            if madeWithHera && model.pro.isOffered {
                 Button {
-                    model.pro.showPlans = true
+                    model.pro.offerPlans()
                 } label: {
                     Label("Remove \u{201C}Made with Hera\u{201D} with Hera Pro", systemImage: "sparkles")
                         .font(.caption)

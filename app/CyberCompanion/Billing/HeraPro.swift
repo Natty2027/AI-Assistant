@@ -20,7 +20,17 @@ final class HeraPro {
 
     /// From the server: plan, requests used and allowed this month. nil until first loaded.
     private(set) var status: PlanStatus?
-    /// Set when a request was refused because the month's requests are used up.
+    /// The Hera Pro subscriptions the App Store has on sale. Empty until loaded, and stays empty
+    /// when there are none (not set up or not approved in App Store Connect yet, or the App Store
+    /// can't be reached): then nothing in the app offers Hera Pro, so nobody meets an empty or
+    /// broken plan sheet (App Store guidelines 2.1 and 3.1.1).
+    private(set) var products: [Product] = []
+    /// True when Hera Pro can actually be bought here.
+    var isOffered: Bool { !products.isEmpty }
+    /// Suggest upgrading: Pro is on sale and this person doesn't have it.
+    var canUpgrade: Bool { isOffered && status?.isPro != true }
+    /// Set when a request was refused because the month's requests are used up. Only ever set
+    /// when Pro is on sale (`offerPlans`).
     var showPlans = false
 
     private var listening: Task<Void, Never>?
@@ -34,6 +44,18 @@ final class HeraPro {
             }
         }
         Task { await sync(client: client()) }
+        Task { await loadProducts() }
+    }
+
+    /// Asks the App Store which Hera Pro subscriptions are on sale.
+    func loadProducts() async {
+        guard let loaded = try? await Product.products(for: Self.productIDs), !loaded.isEmpty else { return }
+        products = loaded
+    }
+
+    /// Opens the plan sheet, but only when there's something in it to buy.
+    func offerPlans() {
+        if isOffered { showPlans = true }
     }
 
     /// Sends every current subscription to the server. Each one sent comes back with the plan as
@@ -51,6 +73,8 @@ final class HeraPro {
     func refresh(client: APIClient?) async {
         guard let client else { return }
         if let latest = try? await client.planStatus() { status = latest }
+        // Launched offline, or before the App Store had them: try again now and then.
+        if products.isEmpty { await loadProducts() }
     }
 
     private func handle(_ result: VerificationResult<Transaction>, client: APIClient?, refresh: Bool = true) async {

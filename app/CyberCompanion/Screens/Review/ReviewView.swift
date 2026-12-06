@@ -285,9 +285,13 @@ struct ProposalDetailView: View {
                     Toggle("I've checked this. It used outside content (a web page, an email or a text someone sent), and it says only what I intend.", isOn: $acknowledgedTaint)
                         .font(.callout)
                 }
-                Text(AIDisclosure.reviewNote)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(AIDisclosure.reviewNote)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    ReportButton(kind: ContentReport.kind(of: proposal), text: ContentReport.text(of: proposal))
+                }
                 if !proposal.canBeCarriedOut {
                     Text("There's no connected account that can publish this yet.")
                         .font(.callout)
@@ -338,9 +342,9 @@ struct ProposalDetailView: View {
                     .buttonStyle(.glass)
                 }
                 // After a success on the free plan: what Pro adds, once, quietly.
-                if result.ok, model.pro.status?.isPro == false {
+                if result.ok, model.pro.isOffered, model.pro.status?.isPro == false {
                     Button {
-                        model.pro.showPlans = true
+                        model.pro.offerPlans()
                     } label: {
                         Label("Get more requests every month with Hera Pro",
                               systemImage: "sparkles")

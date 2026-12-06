@@ -19,11 +19,12 @@ import { isOAuthProvider } from "./agent/oauth.ts";
 import { challengeResponse } from "./agent/ebay.ts";
 import { RunJobs, sqlRunSink, type ReportText, type RunFailure } from "./agent/runs.ts";
 import { Billing, BillingError } from "./billing.ts";
-import { CRISIS_RESOURCES, mentionsCrisis } from "./agent/safety.ts";
+import { CRISIS_RESOURCES, mentionsCrisis, parseContentReport } from "./agent/safety.ts";
+import { randomUUID } from "node:crypto";
 
 const writeLimiter = createLimiter({ windowMs: 60_000, max: 20 });
 // Each assistant run can be many model calls, so it gets a much tighter budget.
-const agentRunLimiter = createLimiter({ windowMs: 3_600_000, max: 10 });
+const agentRunLimiter = createLimiter({ windowMs: 3_600_000, max: 30 });
 // A Talk turn is one thing said in a conversation: short, and many of them in a few minutes.
 const talkTurnLimiter = createLimiter({ windowMs: 3_600_000, max: 240 });
 
@@ -497,6 +498,19 @@ export function buildRouter(): Router {
     if (!writeLimiter.hit(userId)) throw new HttpError(429, "Slow down for a moment, then try again.");
     await ensureSettings(userId);
     return await billed(() => billing.redeem(userId, ctx.body.signed_transaction));
+  });
+
+  /* ---- reporting something Hera made (App Store guidelines 1.1, 1.2): kept in the server log
+     for the owner to review, with the account id so they can follow up. Nothing else happens
+     automatically; the privacy policy says reports are kept in the logs. ---- */
+  r.post("/agent/report", async (ctx) => {
+    const userId = requireAuth(ctx);
+    if (!writeLimiter.hit(userId)) throw new HttpError(429, "Slow down for a moment, then try again.");
+    const report = parseContentReport(ctx.body);
+    if (typeof report === "string") throw new HttpError(400, report);
+    const id = randomUUID();
+    console.warn("[content report]", JSON.stringify({ id, user: userId, at: new Date().toISOString(), ...report }));
+    return { ok: true, id };
   });
 
   /* ---- what Hera remembers: the person sees, adds and deletes these in Settings ---- */

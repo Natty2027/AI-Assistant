@@ -206,6 +206,15 @@ Don't count on Apple's emails as the reminder.
 - Phrases that don't trigger it (tested): "this sale is killing it", "suicide prevention walk",
   "the commute is going to kill me", "cutting myself some slack", "die-cut stickers".
 
+## 11. Reporting what Hera makes (guidelines 1.1, 1.2)
+
+🔧 A **Report** button sits on Hera's reply, under everything a run made, in Talk and on each
+proposal in Review (`ReportButton`, `Components/ReportContent.swift`). It asks why (offensive,
+wrong, something else) and posts to `POST /agent/report`, which writes the text (up to 2,000
+characters), the reason and the account id to the server log as `[content report]`. The Privacy
+Policy, Terms and Support page say so. If it can't send, the app offers the Support page. See
+`docs/APP-REVIEW.md` for the rest of the App Review work.
+
 ## Also checked
 
 - **Terms of Use:** exists at `/terms` and is linked from sign-in, Settings, the plan sheet and the

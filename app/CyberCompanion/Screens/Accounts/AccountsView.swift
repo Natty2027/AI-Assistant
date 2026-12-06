@@ -27,13 +27,19 @@ struct AccountsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // A service shows only when this server can connect it, or it's already connected:
+                // nothing is teased as "coming soon" (App Store guideline 2.1).
                 Section {
-                    serviceRow(title: "Instagram & Facebook", subtitle: "Your Facebook Page and its Instagram account",
-                               systemImage: "camera", connections: connections("facebook", "instagram"),
-                               available: model.signInAvailability.meta, busy: signingIn == .meta) { signIn(.meta) }
-                    instagramBusinessNote
-                    serviceRow(title: "X", subtitle: "Posts to your X account", systemImage: "xmark",
-                               connections: connections("x"), available: model.signInAvailability.x, busy: signingIn == .x) { signIn(.x) }
+                    if shows(.meta, "facebook", "instagram") {
+                        serviceRow(title: "Instagram & Facebook", subtitle: "Your Facebook Page and its Instagram account",
+                                   systemImage: "camera", connections: connections("facebook", "instagram"),
+                                   available: model.signInAvailability.meta, busy: signingIn == .meta) { signIn(.meta) }
+                        instagramBusinessNote
+                    }
+                    if shows(.x, "x") {
+                        serviceRow(title: "X", subtitle: "Posts to your X account", systemImage: "xmark",
+                                   connections: connections("x"), available: model.signInAvailability.x, busy: signingIn == .x) { signIn(.x) }
+                    }
                     serviceRow(title: "Bluesky", subtitle: "Posts to your Bluesky account", systemImage: "cloud.fill",
                                connections: connections("bluesky")) { connecting = .bluesky }
                 } header: {
@@ -42,19 +48,21 @@ struct AccountsView: View {
                     Text("Nothing is published until you approve it in Review. Disconnecting deletes the saved login; anything already published stays up.")
                 }
 
-                Section {
-                    serviceRow(title: "eBay", subtitle: "List items for sale on your eBay account", systemImage: "tag.fill",
-                               connections: connections("ebay"), available: model.signInAvailability.isAvailable(.ebay),
-                               busy: signingIn == .ebay) { signIn(.ebay) }
-                    ebayPoliciesNote
-                } header: {
-                    SectionLabel("Selling")
-                } footer: {
-                    Text("Hera writes the listing; nothing goes on eBay until you approve it in Review. eBay's usual selling fees apply.")
+                if shows(.ebay, "ebay") {
+                    Section {
+                        serviceRow(title: "eBay", subtitle: "List items for sale on your eBay account", systemImage: "tag.fill",
+                                   connections: connections("ebay"), available: model.signInAvailability.isAvailable(.ebay),
+                                   busy: signingIn == .ebay) { signIn(.ebay) }
+                        ebayPoliciesNote
+                    } header: {
+                        SectionLabel("Selling")
+                    } footer: {
+                        Text("Hera writes the listing; nothing goes on eBay until you approve it in Review. eBay's usual selling fees apply.")
+                    }
                 }
 
                 // Shown once the server can use Outlook (or something is already connected).
-                if model.signInAvailability.isAvailable(.outlook) || !connections("outlook").isEmpty {
+                if shows(.outlook, "outlook") {
                     Section {
                         serviceRow(title: "Outlook", subtitle: "Send emails Hera writes from your Outlook account", systemImage: "envelope.fill",
                                    connections: connections("outlook"), available: model.signInAvailability.isAvailable(.outlook),
@@ -177,6 +185,12 @@ struct AccountsView: View {
         model.connections.filter { providers.contains($0.provider) }
     }
 
+    /// True when this server can sign in to `provider`, or one of `providers` is already connected
+    /// (so it can still be disconnected).
+    private func shows(_ provider: SignInProvider, _ providers: String...) -> Bool {
+        model.signInAvailability.isAvailable(provider) || model.connections.contains { providers.contains($0.provider) }
+    }
+
     /// Opens the platform's sign-in page. The server finishes the sign-in and sends the sheet to
     /// hera://connected, which closes it and says whether it worked.
     private func signIn(_ provider: SignInProvider) {
@@ -225,7 +239,7 @@ struct AccountsView: View {
             IconTile(systemImage: systemImage, size: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                Text(connections.isEmpty ? (available ? subtitle : "Coming soon") : connections.map(\.label).joined(separator: ", "))
+                Text(connections.isEmpty ? subtitle : connections.map(\.label).joined(separator: ", "))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

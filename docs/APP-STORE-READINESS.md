@@ -54,7 +54,7 @@ Never put the Supabase service-role key, `MASTER_KEY` or any other server variab
 
 ## App Store Connect
 
-- **New app:** name "Hera: Sites & Posts" (plain "Hera" is taken), bundle ID `com.natty2027.hera`,
+- **New app:** name "Hera: Sites & Posts" (plain "Hera" is taken; rename it to "Hera: AI Marketing Assistant", see `docs/APP-REVIEW.md`, which has the full submission package), bundle ID `com.natty2027.hera`,
   SKU of your choosing (e.g. `hera-001`), platforms iOS and macOS.
 - **Privacy policy URL:** `https://ai-assistant-production-e789.up.railway.app/privacy`. It
   discloses Anthropic receiving requests and content, Supabase storage, and Bluesky, X and Meta

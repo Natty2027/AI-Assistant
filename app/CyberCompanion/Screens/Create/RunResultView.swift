@@ -36,6 +36,7 @@ struct RunResultView: View {
                     Text(run.needsAnswer ? "A question for you" : "Hera")
                         .font(.subheadline.weight(.semibold))
                     Spacer()
+                    ReportButton(kind: .reply, text: run.text)
                     if HeraVoice.isAvailable { listenButton }
                 }
                 Text(run.text)
@@ -95,10 +96,14 @@ struct RunOutputsView: View {
                 launchKit(kit)
             }
 
-            Label(AIDisclosure.reviewNote, systemImage: "sparkles")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .labelStyle(.alignedIcon)
+            HStack(alignment: .firstTextBaseline) {
+                Label(AIDisclosure.reviewNote, systemImage: "sparkles")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .labelStyle(.alignedIcon)
+                Spacer(minLength: 8)
+                ReportButton(kind: .other, text: ContentReport.text(of: run))
+            }
 
             if run.tainted {
                 Label("This used content from the web or a message you shared. Check everything carefully before approving.", systemImage: "exclamationmark.shield.fill")

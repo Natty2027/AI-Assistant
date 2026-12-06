@@ -68,6 +68,11 @@ final class AppModel {
     var connections: [Connection] = []
     /// Which platform sign-ins (X, Facebook and Instagram) the server can offer.
     var signInAvailability: SignInAvailability = .none
+    /// eBay selling can be used: this server can connect eBay, or it's already connected. eBay
+    /// suggestions and buttons show only then.
+    var canSellOnEbay: Bool {
+        signInAvailability.isAvailable(.ebay) || connections.contains { $0.provider == "ebay" }
+    }
     var proposals: [Proposal] = []
     var lastRun: AgentRunResponse?
     var aiConsent: Bool?
@@ -268,7 +273,7 @@ final class AppModel {
         } catch {
             // This month's requests are used up: offer Hera Pro, and stop talking.
             if case APIClient.APIError.server(_, _, "limit_reached", _) = error {
-                pro.showPlans = true
+                pro.offerPlans()
                 return .stop(RetryPolicy.message(for: error))
             }
             return .problem(RetryPolicy.message(for: error))
@@ -519,6 +524,18 @@ final class AppModel {
     }
 
     /// Returns the server's answer in words ("Remembered.", "Already remembered.").
+    /// Sends a report about something Hera made. Returns why it didn't send, or nil when it did.
+    /// Doesn't touch `errorMessage`: the report button says how it went.
+    func report(_ report: ContentReport) async -> String? {
+        guard let client else { return "Sign in to send a report." }
+        do {
+            try await client.report(report)
+            return nil
+        } catch {
+            return RetryPolicy.message(for: error)
+        }
+    }
+
     func addMemory(_ text: String) async -> String? {
         guard let client else { return nil }
         var message: String?
@@ -563,7 +580,7 @@ final class AppModel {
         } catch {
             errorMessage = RetryPolicy.message(for: error)
             // This month's requests are used up: offer Hera Pro.
-            if case APIClient.APIError.server(_, _, "limit_reached", _) = error { pro.showPlans = true }
+            if case APIClient.APIError.server(_, _, "limit_reached", _) = error { pro.offerPlans() }
             return false
         }
     }

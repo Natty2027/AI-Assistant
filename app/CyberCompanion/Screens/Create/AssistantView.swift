@@ -46,6 +46,11 @@ struct AssistantView: View {
         (.posts, "tag", "Sell this on eBay for $150. It ships from my ZIP code, 95819"),
     ]
 
+    /// The eBay idea shows only when eBay can be connected on this server (or already is).
+    private var visibleSuggestions: [(CreateMode, String, String)] {
+        model.canSellOnEbay ? suggestions : suggestions.filter { !$0.2.contains("eBay") }
+    }
+
     var body: some View {
         ScrollViewReader { proxy in
         ScrollView {
@@ -53,7 +58,7 @@ struct AssistantView: View {
                 hero
                     .id("top")
                 notices
-                if UpgradeNudge.shouldShow(model.pro.status) && !nudgeDismissed {
+                if model.pro.canUpgrade && UpgradeNudge.shouldShow(model.pro.status) && !nudgeDismissed {
                     upgradeNudge
                 }
                 VoiceOrb(isListening: voice.isListening, isBusy: isPreparingVoice || talk?.phase == .thinking,
@@ -300,7 +305,7 @@ struct AssistantView: View {
                 .labelStyle(compact ? AnyLabelStyle(.iconOnly) : AnyLabelStyle(.titleAndIcon))
                 .buttonStyle(.glass)
                 .disabled(model.isRunning || isLoadingPhoto)
-                .help("Add a photo to your posters and posts. Instagram posts need one.")
+                .help("Add a photo to your posters and posts.")
                 .accessibilityLabel(title)
             }
 
@@ -393,7 +398,7 @@ struct AssistantView: View {
     private var suggestionChips: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionLabel("Try")
-            ForEach(suggestions, id: \.2) { suggestionMode, icon, text in
+            ForEach(visibleSuggestions, id: \.2) { suggestionMode, icon, text in
                 Button {
                     mode = suggestionMode
                     prompt = text
@@ -590,7 +595,7 @@ struct AssistantView: View {
                     Text("Hera Pro gives you many more, and removes \u{201C}Made with Hera\u{201D} from posters.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Button("See Hera Pro") { model.pro.showPlans = true }
+                    Button("See Hera Pro") { model.pro.offerPlans() }
                         .buttonStyle(.glassProminent)
                         .controlSize(.small)
                         .padding(.top, 4)

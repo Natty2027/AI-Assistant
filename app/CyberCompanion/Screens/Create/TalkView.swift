@@ -14,6 +14,9 @@ struct TalkView: View {
             HStack {
                 SectionLabel("Conversation")
                 Spacer()
+                if session.turns.contains(where: { $0.speaker == .hera }) {
+                    ReportButton(kind: .talk, text: heraSaid)
+                }
                 if !session.isActive {
                     Button("Close", systemImage: "xmark") { withAnimation { session.clear() } }
                         .labelStyle(.iconOnly)
@@ -46,6 +49,11 @@ struct TalkView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.spring(duration: 0.35), value: session.turns)
         .animation(.spring(duration: 0.35), value: session.phase)
+    }
+
+    /// What Hera said in this conversation, newest first, for a report.
+    private var heraSaid: String {
+        session.turns.reversed().filter { $0.speaker == .hera }.map(\.text).joined(separator: "\n\n")
     }
 
     /// The person's words on the right, Hera's on the left with her tile, as in Messages.

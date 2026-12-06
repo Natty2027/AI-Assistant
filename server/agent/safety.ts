@@ -50,3 +50,29 @@ export function withCrisisResources(reply: string, personSaid: string): string {
   if (/\b988\b|findahelpline/i.test(reply)) return reply;
   return reply.trim() ? `${reply.trim()}\n\n${CRISIS_RESOURCES}` : CRISIS_RESOURCES;
 }
+
+/* ---------------- reporting what Hera made ---------------- */
+
+/** What can be reported from the app: a reply, a post, a poster, an email, a text or something said in Talk. */
+export const REPORT_KINDS = ["reply", "post", "poster", "email", "text", "talk", "listing", "other"] as const;
+export type ReportKind = (typeof REPORT_KINDS)[number];
+
+/** A report of something Hera made that the person found harmful, offensive or wrong
+ *  (App Store guidelines 1.1 and 1.2). */
+export interface ContentReport {
+  kind: ReportKind;
+  /** The reported words, trimmed to 2,000 characters. */
+  text: string;
+  /** Why, in the person's words, up to 500 characters; may be empty. */
+  reason: string;
+}
+
+/** Checks a report from the app. Returns a plain-language message for anything wrong. */
+export function parseContentReport(body: Record<string, unknown>): ContentReport | string {
+  const kind = typeof body.kind === "string" && (REPORT_KINDS as readonly string[]).includes(body.kind) ? (body.kind as ReportKind) : "other";
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+  if (!text) return "Say which reply or draft you're reporting.";
+  const reason = typeof body.reason === "string" ? body.reason.trim() : "";
+  if (reason.length > 500) return "Keep the reason to 500 characters.";
+  return { kind, text: text.slice(0, 2000), reason };
+}

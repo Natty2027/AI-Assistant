@@ -207,6 +207,12 @@ struct APIClient: Sendable {
         return out.memories
     }
 
+    /// Reports something Hera made (POST /agent/report).
+    func report(_ report: ContentReport) async throws {
+        struct Reply: Decodable { let ok: Bool }
+        let _: Reply = try await send("POST", "agent/report", body: report)
+    }
+
     func addMemory(_ text: String) async throws -> MemoryAddResponse {
         struct Body: Encodable { let text: String }
         return try await send("POST", "agent/memories", body: Body(text: text))

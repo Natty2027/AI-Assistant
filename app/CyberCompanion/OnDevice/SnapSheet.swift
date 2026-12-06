@@ -196,16 +196,22 @@ struct SnapSheet: View {
             detail(product.brand, "seal")
             detail(product.barcode, "barcode")
         } actions: {
-            Button("Sell it on eBay", systemImage: "tag") {
-                finish(.prefill(prompt: SnapPrompts.sellOnEbay(product), photo: snap.jpeg))
+            // eBay only when it can be connected here; otherwise a post is the main action.
+            if model.canSellOnEbay {
+                Button("Sell it on eBay", systemImage: "tag") {
+                    finish(.prefill(prompt: SnapPrompts.sellOnEbay(product), photo: snap.jpeg))
+                }
+                .buttonStyle(.glassProminent)
+                Button("Make a post about it", systemImage: "text.bubble") { postAbout(product) }
+                    .buttonStyle(.glass)
+            } else {
+                Button("Make a post about it", systemImage: "text.bubble") { postAbout(product) }
+                    .buttonStyle(.glassProminent)
             }
-            .buttonStyle(.glassProminent)
-            Button("Make a post about it", systemImage: "text.bubble") {
-                finish(.run(prompt: SnapPrompts.postAbout(product), photo: snap.jpeg))
-            }
-            .buttonStyle(.glass)
         } note: {
-            Text("For eBay, add the price and the ZIP code it ships from, then tap Create. The photo goes with it.")
+            if model.canSellOnEbay {
+                Text("For eBay, add the price and the ZIP code it ships from, then tap Create. The photo goes with it.")
+            }
         }
     }
 
@@ -234,6 +240,10 @@ struct SnapSheet: View {
     }
 
     /// One kind of find: a heading, its details, a row of buttons and a footnote.
+    private func postAbout(_ product: SnapProduct) {
+        finish(.run(prompt: SnapPrompts.postAbout(product), photo: snap.jpeg))
+    }
+
     private func found<Details: View, Actions: View, Note: View>(
         _ title: String, systemImage: String,
         @ViewBuilder details: () -> Details, @ViewBuilder actions: () -> Actions, @ViewBuilder note: () -> Note
