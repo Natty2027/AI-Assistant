@@ -20,3 +20,6 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+
+# Promo videos are large; keep them local (regenerate with swift promo/make-video.swift)
+promo/video/*.mp4
