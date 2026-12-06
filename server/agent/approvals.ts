@@ -415,8 +415,9 @@ export function sqlProposalSink(run: (sql: string, params: unknown[]) => Promise
       await run(`delete from agent_proposals where user_id = $1`, [userId]);
     },
     async load() {
-      // A week is long past every proposal's own expiry; older ones are only history.
-      await run(`delete from agent_proposals where updated_at < now() - interval '7 days'`, []);
+      // A week is long past every proposal's own expiry; older ones are only history. A post
+      // approved for later (up to 90 days ahead) is kept until it has gone out.
+      await run(`delete from agent_proposals where updated_at < now() - interval '7 days' and record->>'status' <> 'scheduled'`, []);
       const { rows } = await run(`select record, token_hash from agent_proposals`, []);
       return rows.map((r) => ({ proposal: typeof r.record === "string" ? JSON.parse(r.record) : r.record, tokenHash: r.token_hash ? Buffer.from(r.token_hash) : null }));
     },

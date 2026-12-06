@@ -76,7 +76,9 @@ export class MediaStore {
     }
   }
 
-  private async sweep(): Promise<void> {
+  /** Removes every photo past its week. Run on each upload and by the server's hourly clean-up,
+   *  so photos go on time even when nobody uploads. */
+  async sweep(): Promise<void> {
     const now = this.clock();
     for (const name of await readdir(this.dir).catch(() => [] as string[])) {
       if (!FILE.test(name)) continue;

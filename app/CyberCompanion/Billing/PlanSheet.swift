@@ -27,11 +27,21 @@ struct PlanSheet: View {
                     }
                     .labelStyle(.alignedIcon)
                     .font(.callout)
+                    // App Store guideline 3.1.2: the renewal terms, said plainly before buying. The
+                    // price, period and any free trial are shown by Apple's sheet below.
+                    Text(HeraPro.renewalTerms)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Link("Manage or cancel subscription", destination: HeraPro.manageURL)
+                        .font(.footnote)
                 }
                 .padding()
             }
             .subscriptionStoreButtonLabel(.multiline)
             .storeButton(.visible, for: .restorePurchases)
+            .storeButton(.visible, for: .policies)
+            .modifier(PolicyLinks(base: model.serverURL))
             .inAppPurchaseOptions { _ in
                 // Ties the purchase to this Hera account, so it can't be claimed by another.
                 guard let id = model.session.userID.flatMap(UUID.init(uuidString:)) else { return [] }
@@ -52,5 +62,20 @@ struct PlanSheet: View {
             }
         }
         .frame(minWidth: 420, minHeight: 560)
+    }
+}
+
+/// The Terms of Use and Privacy Policy buttons in the subscription sheet go to Hera's own pages.
+private struct PolicyLinks: ViewModifier {
+    let base: URL?
+
+    func body(content: Content) -> some View {
+        if let base {
+            content
+                .subscriptionStorePolicyDestination(url: base.appending(path: "terms"), for: .termsOfService)
+                .subscriptionStorePolicyDestination(url: base.appending(path: "privacy"), for: .privacyPolicy)
+        } else {
+            content
+        }
     }
 }

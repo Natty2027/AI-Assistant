@@ -19,6 +19,7 @@ import { isOAuthProvider } from "./agent/oauth.ts";
 import { challengeResponse } from "./agent/ebay.ts";
 import { RunJobs, sqlRunSink, type ReportText, type RunFailure } from "./agent/runs.ts";
 import { Billing, BillingError } from "./billing.ts";
+import { CRISIS_RESOURCES, mentionsCrisis } from "./agent/safety.ts";
 
 const writeLimiter = createLimiter({ windowMs: 60_000, max: 20 });
 // Each assistant run can be many model calls, so it gets a much tighter budget.
@@ -103,8 +104,12 @@ const runJobs = new RunJobs(runFailure, undefined, undefined, sqlRunSink(sqlRun)
 let scheduler: ReturnType<typeof setInterval> | null = null;
 export function startScheduler(): void {
   if (scheduler || !dbConfigured()) return;
+  let ticks = 0;
   scheduler = setInterval(() => {
     void agentReady.then(() => agent().runDue()).catch((e) => console.error("[schedule]", e instanceof Error ? e.message : e));
+    // Once an hour (the first a minute after starting): delete photos, conversations and
+    // proposals past their retention, for everyone (see AgentService.cleanUp).
+    if (ticks++ % 60 === 0) void agentReady.then(() => agent().cleanUp()).catch((e) => console.error("[cleanup]", e instanceof Error ? e.message : e));
   }, 60_000);
   scheduler.unref();
   // Load saved proposals now, so posts due during a restart go out within a minute.
@@ -166,6 +171,12 @@ export function checkMode(raw: unknown): AgentMode {
   return mode as AgentMode;
 }
 
+/** A refusal with crisis resources added, when the person's words call for them (see agent/safety.ts). */
+export function crisisAware(e: unknown, request: string): unknown {
+  if (!(e instanceof HttpError) || !e.expose || !mentionsCrisis(request)) return e;
+  return new HttpError(e.status, `${e.message}\n\n${CRISIS_RESOURCES}`, true, e.code);
+}
+
 /** ?wait= on a run check: whole seconds, 0 to 25. Anything else means don't wait. */
 export function waitSeconds(raw: string | null): number {
   const n = Number(raw);
@@ -224,7 +235,9 @@ export function buildRouter(): Router {
   r.get("/media/:file", async (ctx) => {
     const bytes = await agent().media.read(ctx.params.file);
     if (!bytes) throw new HttpError(404, "Not found.");
-    ctx.res.writeHead(200, { "Content-Type": "image/jpeg", "Content-Length": bytes.length });
+    // Not cached by anything in between, not indexed by search engines, and no address leaks on.
+    ctx.res.writeHead(200, { "Content-Type": "image/jpeg", "Content-Length": bytes.length,
+      "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" });
     ctx.res.end(bytes);
   });
 
@@ -398,17 +411,23 @@ export function buildRouter(): Router {
     const request = typeof body.request === "string" ? body.request.trim() : "";
     if (!request || request.length > 4000) throw new HttpError(400, "Describe what you'd like, in up to 4000 characters.");
     const mode = checkMode(body.mode);
-    await ensureSettings(userId);
-    // What the person writes is sent to the model provider, so the AI consent switch applies.
-    await requireAiConsent(userId);
-    // Counted only once the run can actually happen, so refused requests don't use up the hour.
-    if (mode === "talk" ? !talkTurnLimiter.hit(userId) : !agentRunLimiter.hit(userId)) {
-      throw new HttpError(429, mode === "talk"
-        ? "We've talked a lot this hour. Let's take a short break, then talk again."
-        : "That's the limit of assistant runs for this hour. Try again later.");
+    try {
+      await ensureSettings(userId);
+      // What the person writes is sent to the model provider, so the AI consent switch applies.
+      await requireAiConsent(userId);
+      // Counted only once the run can actually happen, so refused requests don't use up the hour.
+      if (mode === "talk" ? !talkTurnLimiter.hit(userId) : !agentRunLimiter.hit(userId)) {
+        throw new HttpError(429, mode === "talk"
+          ? "We've talked a lot this hour. Let's take a short break, then talk again."
+          : "That's the limit of assistant runs for this hour. Try again later.");
+      }
+      // This month's requests: counted now, refused when used up (only once BILLING is on).
+      await billed(() => billing.useOne(userId));
+    } catch (e) {
+      // Turned away (AI off, a limit reached) while saying they may be in crisis: the answer
+      // still says where to get help.
+      throw crisisAware(e, request);
     }
-    // This month's requests: counted now, refused when used up (only once BILLING is on).
-    await billed(() => billing.useOne(userId));
     return async (report) => {
       const out = await guarded(() => agent().run(userId, request, {
         mode, allowWebSearch: body.allow_web_search === true,

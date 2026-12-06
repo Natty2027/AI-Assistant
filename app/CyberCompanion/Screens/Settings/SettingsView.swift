@@ -80,7 +80,7 @@ struct SettingsView: View {
             } header: {
                 SectionLabel("Account")
             } footer: {
-                Text("Deleting your account removes your posts, drafts, connected accounts and sign-in from our servers. Anything already published stays where it was published.")
+                Text("Deleting your account removes your posts, drafts, conversations, photos, connected accounts and sign-in from our servers. Anything already published stays where it was published. It doesn't cancel Hera Pro: cancel that under Plan first.")
             }
         }
     }
@@ -94,7 +94,7 @@ struct SettingsView: View {
         } header: {
             SectionLabel("AI")
         } footer: {
-            Text("What you ask Hera is sent to Claude, by Anthropic, to make your posters and posts. When you use Schedule, your upcoming events and open reminders are sent with that request. Your voice is recognized on this device; only the finished text is sent. You can turn this off at any time.")
+            Text(AIDisclosure.settings)
         }
     }
 
@@ -262,7 +262,7 @@ struct SettingsView: View {
                 }
                 Spacer()
                 if model.pro.status?.isPro == true {
-                    Link("Manage", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                    Link("Manage or cancel", destination: HeraPro.manageURL)
                         .buttonStyle(.glass)
                         .controlSize(.small)
                 } else {

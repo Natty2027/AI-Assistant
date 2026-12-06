@@ -80,6 +80,20 @@ export class MemoryStore {
     return convId;
   }
 
+  /** Every conversation past its week, whoever it belongs to: for people who haven't been back.
+   *  Returns how many were deleted. */
+  async sweepExpired(): Promise<number> {
+    const before = this.clock() - KEEP_DAYS * 86_400_000;
+    if (this.fallback) for (const [id, c] of this.fallback.conversations) if (c.at < before) this.fallback.conversations.delete(id);
+    try {
+      const { rows } = await this.run(`delete from agent_conversations where updated_at < $1 returning id`, [new Date(before)]);
+      return rows.length;
+    } catch (e) {
+      if (missingTable(e)) return 0;
+      throw e;
+    }
+  }
+
   private async deleteConversation(userId: string, id: string): Promise<void> {
     try {
       await this.run(`delete from agent_conversations where id = $1 and user_id = $2`, [id, userId]);

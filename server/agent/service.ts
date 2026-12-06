@@ -20,6 +20,7 @@ import * as meta from "./meta.ts";
 import * as ebay from "./ebay.ts";
 import * as outlook from "./outlook.ts";
 import { MediaError, MediaStore } from "./media.ts";
+import { withCrisisResources } from "./safety.ts";
 import { appReturnUrl, OAuthStates, PendingConnections, redirectUri, type OAuthProvider } from "./oauth.ts";
 import type { OAuthClient } from "../config.ts";
 import { ProviderError, type FetchLike, type Run } from "../shared.ts";
@@ -598,7 +599,10 @@ export class AgentService {
     // A conversation that expired or was never this person's starts fresh under a new id.
     const conversationId = await this.memory.saveConversation(userId, resume ? priorId : null, opts.mode, out.state);
     this.rememberEmails(userId, out.emailDrafts);
-    return { ...out, proposals: out.proposalIds.map((id) => viewOf(this.store.get(id, userId))), conversationId };
+    // Someone in crisis always gets a way to reach help, even if the model left it out. Only
+    // their own words count, never a text they shared.
+    const text = withCrisisResources(out.text, request);
+    return { ...out, text, proposals: out.proposalIds.map((id) => viewOf(this.store.get(id, userId))), conversationId };
   }
 
   /* ---------------- approvals ---------------- */
@@ -638,6 +642,19 @@ export class AgentService {
   async schedulePost(userId: string, id: string, token: unknown): Promise<ProposalView> {
     const ctx = await this.context(userId);
     return viewOf(this.store.schedule({ id, userId, token: String(token ?? ""), ctx }));
+  }
+
+  /**
+   * Deletes what has passed its retention even for people who haven't been back: photos older
+   * than a week, conversations a week after their last message, and proposals a week after they
+   * last changed (except posts still waiting for their time). Called from the scheduler; each
+   * part fails on its own.
+   */
+  async cleanUp(): Promise<void> {
+    await this.media.sweep().catch((e) => console.error("[cleanup] photos", e instanceof Error ? e.message : e));
+    await this.memory.sweepExpired().catch((e) => console.error("[cleanup] conversations", e instanceof Error ? e.message : e));
+    await this.d.run(`delete from agent_proposals where updated_at < now() - interval '7 days' and record->>'status' <> 'scheduled'`, [])
+      .catch((e) => { if ((e as { code?: string })?.code !== "42P01") console.error("[cleanup] proposals", e instanceof Error ? e.message : e); });
   }
 
   /** Posts everything whose time has come. Called every minute; one failure doesn't stop the rest. */

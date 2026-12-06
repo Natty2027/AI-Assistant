@@ -285,6 +285,9 @@ struct ProposalDetailView: View {
                     Toggle("I've checked this. It used outside content (a web page, an email or a text someone sent), and it says only what I intend.", isOn: $acknowledgedTaint)
                         .font(.callout)
                 }
+                Text(AIDisclosure.reviewNote)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 if !proposal.canBeCarriedOut {
                     Text("There's no connected account that can publish this yet.")
                         .font(.callout)

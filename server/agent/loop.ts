@@ -25,6 +25,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { ActionError, type ActionStore } from "./approvals.ts";
+import { CRISIS_RULES } from "./safety.ts";
 import { EMAIL_ADDRESS, evaluate, MAX_EMAIL_RECIPIENTS, NEVER_AUTOMATED, PLATFORMS, postContentChecks, TEXT_LIMITS, type Context, type Platform } from "./policy.ts";
 import type { InboxMessage } from "./outlook.ts";
 import { ProviderError } from "../shared.ts";
@@ -398,7 +399,8 @@ Use these instead of asking again. When they tell you something lasting about th
 function systemPrompt(ctx: Context, mode: AgentMode, hasPhoto: boolean, schedule?: ScheduleSnapshot, memories?: string[], localTime?: AgentDeps["localTime"], webSearch = false, outlook?: AgentDeps["outlook"]): string {
   // "Friday at 9" means the person's Friday: give the model their clock.
   const clock = localTime ? `\n\nIt is now ${localTime.now} in the person's time zone (${localTime.timeZone}). Resolve "tomorrow", "Friday at 9" and similar from this, and write times with this zone's offset.` : "";
-  return modePrompt(ctx, mode, hasPhoto, schedule, webSearch) + memoryPrompt(memories, outlook) + clock;
+  // A crisis comes before any task, in every mode (see safety.ts).
+  return modePrompt(ctx, mode, hasPhoto, schedule, webSearch) + memoryPrompt(memories, outlook) + `\n\n${CRISIS_RULES}` + clock;
 }
 
 function accountList(ctx: Context, kind: "social" | "marketplace"): string {

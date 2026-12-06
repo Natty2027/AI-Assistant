@@ -95,6 +95,11 @@ struct RunOutputsView: View {
                 launchKit(kit)
             }
 
+            Label(AIDisclosure.reviewNote, systemImage: "sparkles")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .labelStyle(.alignedIcon)
+
             if run.tainted {
                 Label("This used content from the web or a message you shared. Check everything carefully before approving.", systemImage: "exclamationmark.shield.fill")
                     .font(.callout)

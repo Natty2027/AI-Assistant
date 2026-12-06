@@ -76,7 +76,7 @@ Quick rewrites, hashtag ideas and reply suggestions run on your device with Appl
 YOU'RE ALWAYS IN CHARGE
 • Every post, listing and email shows exactly what will go out, with Approve and Decline.
 • Scheduled posts you approve count down on your Lock Screen.
-• Your contacts and calendar stay on your device. You can turn AI off, and delete your account and everything in it, at any time.
+• Your contacts stay on your device, and your calendar is shared only with the requests that need it. You can turn AI off, and delete your account and everything in it, at any time.
 
 ON IPHONE, IPAD AND MAC
 One app for all three.

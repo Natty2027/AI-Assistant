@@ -12,6 +12,11 @@ import StoreKit
 @Observable
 final class HeraPro {
     nonisolated static let productIDs = ["com.natty2027.hera.pro.monthly", "com.natty2027.hera.pro.yearly"]
+    /// Apple's own page for managing and cancelling subscriptions, on iPhone, iPad and Mac.
+    nonisolated static let manageURL = URL(string: "https://apps.apple.com/account/subscriptions")!
+    /// Shown before buying. If a free trial is offered, Apple's sheet shows its length and the
+    /// price after it; this says when billing starts.
+    nonisolated static let renewalTerms = "Hera Pro renews automatically at the price shown until you cancel. If there's a free trial, you're charged when it ends. Cancel at least 24 hours before it renews, in Settings → Plan or your Apple account."
 
     /// From the server: plan, requests used and allowed this month. nil until first loaded.
     private(set) var status: PlanStatus?

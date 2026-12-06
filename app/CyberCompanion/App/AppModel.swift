@@ -235,9 +235,11 @@ final class AppModel {
     /// doesn't touch the composer's result (`lastRun`), so the two never mix. `onText` hears the
     /// answer so far as Hera writes it (from servers that send it), so she can start speaking.
     func talk(_ said: String, allowWebSearch: Bool, onText: (@MainActor (String) -> Void)? = nil) async -> TalkReply {
-        guard let client else { return .stop("I can't reach Hera until you sign in. Open Settings to sign in, then talk to me again.") }
-        if aiConsent == false { return .stop("First, tap Allow AI on this screen, then talk to me again.") }
-        guard connectivity.isOnline else { return .problem("I can't reach Hera right now. Check your internet connection, then try again.") }
+        // Turned away before reaching Hera, someone in crisis is still told where to get help.
+        let help = { (message: String) in CrisisSupport.adding(to: message, said: said) }
+        guard let client else { return .stop(help("I can't reach Hera until you sign in. Open Settings to sign in, then talk to me again.")) }
+        if aiConsent == false { return .stop(help("First, tap Allow AI on this screen, then talk to me again.")) }
+        guard connectivity.isOnline else { return .problem(help("I can't reach Hera right now. Check your internet connection, then try again.")) }
         do {
             // Their calendar, read on this device for this turn. Only asked for when they're asking
             // about it; otherwise it's sent if they already allowed it.

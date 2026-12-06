@@ -92,7 +92,7 @@ ${banner}
     <div><strong>2. Hera makes it</strong>The poster, the posts and the email, ready in a minute or two.</div>
     <div><strong>3. You approve</strong>Nothing is posted, published or sent until you've seen it and said yes.</div>
   </section>
-  <p class="promise">Your voice is turned into text on your phone. Your contacts and calendar stay on it. You can delete everything at any time.</p>
+  <p class="promise">Hera uses AI (Claude, by Anthropic) to write and design, and asks your permission first. Your voice is turned into text on your phone, and your contacts stay on it. Your calendar is shared only with the requests that need it. You can delete everything at any time. <a href="/privacy">Privacy Policy</a></p>
   <section class="hero">${cta}</section>
 </main>
 <footer><span>© Hera</span><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:${mail}">${mail}</a></footer>

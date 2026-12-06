@@ -802,11 +802,17 @@ struct AssistantView: View {
             SectionLabel("Your OK")
             Text("Allow Hera to use AI")
                 .font(.headline)
-            Text("What you type or say is sent to Claude, by Anthropic, to make your posters and posts, and with Schedule, your upcoming events and reminders too. Nothing is published or changed until you approve it.")
+            Text(AIDisclosure.consent)
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            Button("Allow AI", systemImage: "checkmark") { Task { await model.setAIConsent(true) } }
-                .buttonStyle(.glassProminent)
+            HStack(spacing: 12) {
+                Button("Allow AI", systemImage: "checkmark") { Task { await model.setAIConsent(true) } }
+                    .buttonStyle(.glassProminent)
+                if let base = model.serverURL {
+                    Link("Privacy Policy", destination: base.appending(path: "privacy"))
+                        .font(.callout)
+                }
+            }
         }
         .glowCard()
     }
